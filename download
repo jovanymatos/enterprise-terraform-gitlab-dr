@@ -1,0 +1,45 @@
+# ==============================================================================
+# Terraform, Cloud Credentials & DR Pipeline Artifact Hygiene
+# Prevents accidental commits of state files, plans, or cloud secrets to GitHub
+# ==============================================================================
+
+# Local Terraform directories & state files (NEVER commit state to Git)
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Variable files that may hold environment-specific or sensitive values
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# Generated plans, scan reports & DR runtime logs
+tfplan.binary
+tfplan.txt
+tfplan.json
+tfapply.log
+wiz-static-report.json
+wiz-plan-report.json
+wiz-iac-report.json
+checkov-report/
+
+# Cloud credential & OIDC token files
+*credentials*.json
+*service-account*.json
+*.pem
+*.key
+.env
+.env.*
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/*.log
